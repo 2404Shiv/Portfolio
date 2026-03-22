@@ -3,620 +3,692 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Shivam Shah — Quant Researcher</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<title>Shivam Shah — Quantitative Researcher</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
-:root {
-  --bg:      #07090d;
-  --bg1:     #0b0f17;
-  --bg2:     #101620;
-  --bg3:     #161e2a;
-  --border:  #1a2535;
-  --border2: #243348;
-  --green:   #00e5a0;
-  --green2:  #00b87a;
-  --red:     #ff4d6a;
-  --amber:   #f0a500;
-  --blue:    #4db8ff;
-  --text:    #ccd9e8;
-  --text2:   #7a9bb5;
-  --text3:   #354f68;
-  --mono:    'IBM Plex Mono', monospace;
-  --display: 'Syne', sans-serif;
-}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:14px;line-height:1.6;overflow-x:hidden;}
-::-webkit-scrollbar{width:3px;}
-::-webkit-scrollbar-track{background:var(--bg1);}
-::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
-
-/* TICKER */
-.ticker-wrap{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--bg1);border-bottom:1px solid var(--border);height:28px;overflow:hidden;display:flex;align-items:center;}
-.ticker-track{display:flex;white-space:nowrap;animation:ticker 45s linear infinite;}
-.ticker-item{font-size:10px;padding:0 20px;color:var(--text2);border-right:1px solid var(--border);display:flex;align-items:center;gap:8px;height:28px;}
-.ticker-item .sym{color:var(--text);font-weight:500;letter-spacing:.06em;}
-.ticker-item .up{color:var(--green);}
-.ticker-item .dn{color:var(--red);}
-@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-
+:root{
+  --bg:#000;--s1:#070707;--b:rgba(255,255,255,.07);--b2:rgba(255,255,255,.12);
+  --g:#00e5a0;--t:#efefef;--t2:rgba(239,239,239,.5);--t3:rgba(239,239,239,.2);
+  --mono:'SF Mono','Fira Code',monospace;--sans:'Inter',sans-serif;
+}
+html{scroll-behavior:auto;}
+body{background:#000;color:var(--t);font-family:var(--sans);overflow-x:hidden;cursor:none;line-height:1.6;}
+::-webkit-scrollbar{width:2px;}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);}
+ 
+/* CURSOR */
+#cur{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;}
+#cd{position:absolute;width:5px;height:5px;background:#fff;border-radius:50%;transform:translate(-50%,-50%);}
+#cr{position:absolute;width:28px;height:28px;border:1px solid rgba(255,255,255,.22);border-radius:50%;transform:translate(-50%,-50%);transition:width .25s,height .25s;}
+body.h #cd{background:var(--g);}
+body.h #cr{width:40px;height:40px;border-color:rgba(0,229,160,.4);}
+ 
 /* NAV */
-nav{position:fixed;top:28px;left:0;right:0;z-index:99;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:52px;background:rgba(7,9,13,0.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
-.nav-logo{font-family:var(--display);font-size:15px;font-weight:800;color:#fff;letter-spacing:-.01em;}
-.nav-logo span{color:var(--green);}
+nav{position:fixed;top:0;left:0;right:0;z-index:300;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 52px;background:rgba(0,0,0,.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--b);}
+.logo{font-size:14px;font-weight:600;letter-spacing:-.02em;}
+.logo span{color:var(--g);}
 .nav-links{display:flex;gap:28px;}
-.nav-links a{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text2);text-decoration:none;transition:color .2s;}
-.nav-links a:hover{color:var(--green);}
-.nav-status{display:flex;align-items:center;gap:8px;font-size:10px;color:var(--text3);}
-.dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 2s ease-in-out infinite;}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-
+.nav-links a{font-size:11px;color:var(--t3);text-decoration:none;letter-spacing:.06em;text-transform:uppercase;transition:color .2s;cursor:pointer;}
+.nav-links a:hover{color:var(--t);}
+.nav-dot{display:flex;align-items:center;gap:7px;font-size:10px;color:var(--t3);}
+.pulse{width:5px;height:5px;border-radius:50%;background:var(--g);box-shadow:0 0 5px var(--g);animation:pu 2.5s ease-in-out infinite;}
+@keyframes pu{0%,100%{opacity:1}50%{opacity:.2}}
+#bar{position:fixed;top:52px;left:0;height:1px;background:var(--g);z-index:301;width:0;}
+ 
+/* STAGE */
+#stage{position:relative;height:3000vh;}
+#sticky{position:sticky;top:0;height:100vh;overflow:hidden;}
+#c3d{position:absolute;inset:0;width:100%;height:100%;}
+ 
+/* HUD base */
+.hud{position:absolute;pointer-events:none;opacity:0;transition:opacity .7s,transform .6s;}
+ 
 /* HERO */
-.hero{min-height:100vh;padding:140px 48px 80px;display:grid;grid-template-columns:1.1fr .9fr;gap:72px;align-items:center;max-width:1300px;margin:0 auto;}
-.hero-eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--green);margin-bottom:18px;display:flex;align-items:center;gap:10px;}
-.hero-eyebrow::before{content:'';display:block;width:20px;height:1px;background:var(--green);}
-.hero h1{font-family:var(--display);font-size:clamp(2.6rem,5vw,4.2rem);font-weight:800;line-height:1.0;letter-spacing:-.03em;color:#fff;margin-bottom:10px;}
-.hero h1 .cursor{display:inline-block;width:4px;height:.85em;background:var(--green);vertical-align:text-bottom;animation:blink 1s step-end infinite;margin-left:3px;}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-.hero-role{font-size:11px;color:var(--green);margin-bottom:24px;letter-spacing:.08em;}
-.hero-desc{color:var(--text2);font-size:13px;line-height:1.9;max-width:500px;margin-bottom:16px;}
-.hero-desc strong{color:var(--text);font-weight:500;}
-.hero-meta{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:36px;}
-.meta-chip{font-size:10px;letter-spacing:.08em;color:var(--text3);border:1px solid var(--border2);padding:4px 12px;text-transform:uppercase;}
-.hero-actions{display:flex;gap:14px;align-items:center;}
-.btn-p{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--bg);background:var(--green);border:none;padding:11px 26px;cursor:pointer;text-decoration:none;display:inline-block;transition:all .2s;clip-path:polygon(7px 0%,100% 0%,calc(100% - 7px) 100%,0% 100%);font-weight:600;font-family:var(--mono);}
-.btn-p:hover{background:#fff;box-shadow:0 0 24px rgba(0,229,160,.2);}
-.btn-s{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text2);background:none;border:1px solid var(--border2);padding:10px 22px;cursor:pointer;text-decoration:none;display:inline-block;transition:all .2s;font-family:var(--mono);}
-.btn-s:hover{color:var(--text);border-color:var(--text3);}
-
-/* HERO PANEL */
-.hero-panel{background:var(--bg1);border:1px solid var(--border);position:relative;overflow:hidden;}
-.hero-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--green),transparent);}
-.ph{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--border);}
-.ph-title{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text2);}
-.ph-dots{display:flex;gap:5px;}
-.ph-dot{width:8px;height:8px;border-radius:50%;background:var(--border2);}
-.pb{padding:18px;}
-.pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px;}
-.pstat-l{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:3px;}
-.pstat-v{font-size:17px;font-weight:600;color:var(--green);font-family:var(--display);}
-.pstat-v.r{color:var(--red);}
-.pstat-v.a{color:var(--amber);}
-.chart-wrap{height:160px;}
-.code-block{background:var(--bg2);border:1px solid var(--border);margin:0;padding:14px 16px;font-size:11px;color:var(--text2);line-height:1.8;overflow:hidden;}
-.code-block .kw{color:var(--blue);}
-.code-block .fn{color:var(--green);}
-.code-block .str{color:var(--amber);}
-.code-block .cm{color:var(--text3);}
-
-/* STATS STRIP */
-.stats-strip{background:var(--bg1);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
-.stats-inner{max-width:1300px;margin:0 auto;padding:0 48px;display:grid;grid-template-columns:repeat(4,1fr);}
-.stat-cell{padding:32px 28px;border-right:1px solid var(--border);transition:background .3s;}
-.stat-cell:first-child{border-left:1px solid var(--border);}
-.stat-cell:hover{background:var(--bg2);}
-.stat-n{font-family:var(--display);font-size:2rem;font-weight:800;color:#fff;margin-bottom:4px;letter-spacing:-.03em;}
-.stat-n .u{color:var(--green);font-size:1.1rem;}
-.stat-d{font-size:11px;color:var(--text2);}
-
-/* SECTION */
-section{padding:90px 48px;max-width:1300px;margin:0 auto;}
-.sec-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--green);margin-bottom:10px;display:flex;align-items:center;gap:10px;}
-.sec-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent);}
-h2{font-family:var(--display);font-size:clamp(1.5rem,2.8vw,2.2rem);font-weight:800;letter-spacing:-.03em;color:#fff;margin-bottom:36px;line-height:1.1;}
-
-/* EXPERIENCE */
-.exp-list{display:flex;flex-direction:column;gap:1px;background:var(--border);}
-.exp-card{background:var(--bg1);padding:32px 36px;display:grid;grid-template-columns:1fr auto;gap:16px;transition:background .25s;position:relative;overflow:hidden;}
-.exp-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent,var(--green));transform:scaleY(0);transform-origin:bottom;transition:transform .3s;}
-.exp-card:hover{background:var(--bg2);}
-.exp-card:hover::before{transform:scaleY(1);}
-.exp-role{font-family:var(--display);font-size:1rem;font-weight:700;color:#fff;margin-bottom:4px;}
-.exp-org{font-size:11px;color:var(--green);letter-spacing:.06em;margin-bottom:14px;}
-.exp-date{font-size:10px;color:var(--text3);text-align:right;white-space:nowrap;letter-spacing:.06em;margin-top:4px;}
-.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:6px;}
-.exp-bullets li{font-size:12px;color:var(--text2);padding-left:16px;position:relative;line-height:1.7;}
-.exp-bullets li::before{content:'→';position:absolute;left:0;color:var(--text3);font-size:10px;}
-.exp-bullets li strong{color:var(--text);font-weight:500;}
-.exp-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;}
-.tag{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);border:1px solid var(--border2);padding:3px 9px;}
-
-/* PROJECTS */
-.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);}
-.proj-card{background:var(--bg1);padding:36px 32px;transition:background .25s;position:relative;}
-.proj-card:hover{background:var(--bg2);}
-.proj-idx{font-size:10px;color:var(--text3);letter-spacing:.1em;margin-bottom:16px;}
-.proj-name{font-family:var(--display);font-size:1.05rem;font-weight:700;color:#fff;margin-bottom:10px;line-height:1.2;}
-.proj-desc{font-size:12px;color:var(--text2);line-height:1.8;margin-bottom:20px;}
-.proj-link{position:absolute;top:28px;right:28px;font-size:11px;color:var(--text3);text-decoration:none;transition:color .2s;}
-.proj-link:hover{color:var(--green);}
-.proj-badge{display:inline-block;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--bg);background:var(--green);padding:2px 8px;margin-bottom:12px;font-weight:600;}
-.proj-badge.amber{background:var(--amber);}
-.proj-badge.blue{background:var(--blue);}
-
-/* ABOUT */
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;}
-.about-text p{color:var(--text2);margin-bottom:18px;line-height:1.9;font-size:13px;}
-.about-text p strong{color:var(--text);font-weight:500;}
-.skills-section{margin-top:28px;}
-.skill-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:11px;}
-.skill-name{color:var(--text2);min-width:180px;}
-.skill-bar{flex:1;height:1px;background:var(--border2);}
-.skill-fill{height:100%;background:var(--green);transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.16,1,.3,1);}
-.skill-val{color:var(--text3);min-width:32px;text-align:right;}
-.panels{display:flex;flex-direction:column;gap:14px;}
-.info-panel{background:var(--bg1);border:1px solid var(--border);padding:22px 26px;position:relative;overflow:hidden;}
-.info-panel::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--accent,var(--green));}
-.info-panel h3{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-bottom:14px;}
-.info-list{list-style:none;}
-.info-list li{font-size:11px;color:var(--text2);padding:5px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;}
-.info-list li:last-child{border:none;}
-.info-list li span{color:var(--text);text-align:right;font-size:10px;}
-
-/* CONTACT */
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
-.contact-intro{color:var(--text2);font-size:13px;line-height:1.9;margin-bottom:28px;}
-.contact-links{display:flex;flex-direction:column;gap:10px;}
-.c-link{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--text2);text-decoration:none;padding:12px 18px;border:1px solid var(--border);transition:all .2s;}
-.c-link:hover{color:var(--green);border-color:var(--green2);background:rgba(0,229,160,.04);}
-.c-link-lbl{font-size:10px;letter-spacing:.1em;color:var(--text3);min-width:44px;text-transform:uppercase;}
-.contact-form{display:flex;flex-direction:column;gap:12px;}
-.f-group{display:flex;flex-direction:column;gap:5px;}
-.f-label{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--text3);}
-.f-input{background:var(--bg1);border:1px solid var(--border);color:var(--text);font-family:var(--mono);font-size:12px;padding:11px 14px;outline:none;transition:border-color .2s;}
-.f-input:focus{border-color:var(--green2);}
-.f-ta{resize:vertical;min-height:110px;}
-.f-submit{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--bg);background:var(--green);border:none;padding:13px 26px;cursor:pointer;font-weight:600;align-self:flex-start;transition:all .2s;clip-path:polygon(7px 0%,100% 0%,calc(100% - 7px) 100%,0% 100%);}
-.f-submit:hover{background:#fff;box-shadow:0 0 24px rgba(0,229,160,.2);}
-
-/* FOOTER */
-footer{border-top:1px solid var(--border);padding:28px 48px;display:flex;justify-content:space-between;align-items:center;}
-.footer-copy{font-size:10px;color:var(--text3);letter-spacing:.06em;}
-.footer-links{display:flex;gap:20px;}
-.footer-links a{font-size:10px;color:var(--text3);text-decoration:none;transition:color .2s;}
-.footer-links a:hover{color:var(--green);}
-
-/* MATRIX */
-#matrix-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.022;}
-
-/* REVEAL */
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);}
-.reveal.visible{opacity:1;transform:none;}
-
-@media(max-width:900px){
-  .hero{grid-template-columns:1fr;padding:130px 24px 60px;}
-  section{padding:60px 24px;}
-  .stats-inner{grid-template-columns:repeat(2,1fr);padding:0 24px;}
-  .proj-grid{grid-template-columns:1fr;}
-  .about-grid{grid-template-columns:1fr;gap:36px;}
-  .contact-grid{grid-template-columns:1fr;}
-  nav{padding:0 24px;}
-  .nav-links{display:none;}
-  footer{flex-direction:column;gap:14px;text-align:center;}
+#h-hero{top:50%;left:52px;transform:translateY(-50%);z-index:10;max-width:480px;}
+.h-tag{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--g);margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+.h-tag::before{content:'';width:20px;height:1px;background:var(--g);}
+#h-hero h1{font-size:clamp(2.6rem,5vw,4.6rem);font-weight:600;letter-spacing:-.045em;line-height:.95;color:#fff;margin-bottom:22px;}
+#h-hero h1 .dim{color:rgba(255,255,255,.2);}
+.sub{font-size:15px;color:var(--t2);line-height:1.75;max-width:400px;margin-bottom:28px;font-weight:300;}
+.sub strong{color:var(--t);font-weight:500;}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:32px;}
+.chip{font-size:10px;color:var(--t3);border:1px solid var(--b2);padding:4px 12px;letter-spacing:.04em;}
+.btns{display:flex;gap:10px;}
+.bw{font-size:12px;font-weight:500;color:#000;background:#fff;border:none;padding:11px 22px;cursor:pointer;text-decoration:none;display:inline-block;transition:background .2s;pointer-events:all;}
+.bw:hover{background:var(--g);}
+.bo{font-size:12px;color:var(--t2);background:none;border:1px solid var(--b2);padding:11px 20px;cursor:pointer;text-decoration:none;display:inline-block;transition:all .2s;pointer-events:all;}
+.bo:hover{color:var(--t);}
+ 
+/* scroll cue */
+#scue{position:absolute;bottom:36px;left:52px;z-index:10;display:flex;align-items:center;gap:12px;opacity:.4;}
+#scue span{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--t3);}
+.sline{width:1px;height:36px;background:linear-gradient(to bottom,var(--t3),transparent);animation:sl 2s ease-in-out infinite;}
+@keyframes sl{0%,100%{opacity:.3}50%{opacity:1}}
+ 
+/* APPROACH LABEL */
+#h-approach{top:42%;left:50%;transform:translate(-50%,-50%);z-index:10;text-align:center;}
+.city-n{font-size:clamp(2rem,5vw,4rem);font-weight:600;letter-spacing:-.04em;color:#fff;}
+.city-s{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--g);margin-top:8px;}
+.city-c{font-size:10px;color:var(--t3);font-family:var(--mono);margin-top:5px;}
+ 
+/* MARKETS STRIP */
+#mkts{position:absolute;bottom:0;left:0;right:0;z-index:20;background:rgba(0,0,0,.85);border-top:1px solid var(--b);display:flex;height:30px;align-items:center;overflow:hidden;opacity:0;transition:opacity .6s;}
+#mkts.show{opacity:1;}
+.mk{font-size:10px;padding:0 18px;color:var(--t2);border-right:1px solid var(--b);height:100%;display:flex;align-items:center;gap:7px;font-family:var(--mono);white-space:nowrap;flex-shrink:0;}
+.mk .sym{color:var(--t);font-weight:500;}
+.up{color:#00e5a0;}.dn{color:#ff4d6a;}
+ 
+/* EXP CARDS */
+.ec{position:absolute;z-index:10;opacity:0;pointer-events:none;
+  background:rgba(2,2,2,.9);border:1px solid var(--b);
+  backdrop-filter:blur(18px);max-width:460px;
+  transition:opacity .7s,transform .7s;}
+.ec.show{opacity:1;pointer-events:all;}
+.ec.left{left:52px;}
+.ec.right{right:52px;}
+.ec-top{padding:20px 24px 0;}
+.ec-num{font-size:10px;letter-spacing:.14em;color:var(--t3);font-family:var(--mono);margin-bottom:8px;}
+.ec-role{font-size:1.1rem;font-weight:600;letter-spacing:-.022em;color:#fff;margin-bottom:4px;line-height:1.2;}
+.ec-org{font-size:12px;color:var(--g);margin-bottom:14px;}
+.ec-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--b);}
+.ecm{background:var(--s1);padding:10px 12px;text-align:center;}
+.ecm-l{font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:var(--t3);font-family:var(--mono);margin-bottom:3px;}
+.ecm-v{font-size:1rem;font-weight:600;letter-spacing:-.03em;}
+.ecm-v.g{color:var(--g);}.ecm-v.a{color:#ffcc00;}.ecm-v.w{color:#fff;}
+.ec-body{padding:14px 24px;}
+.ec-body ul{list-style:none;}
+.ec-body ul li{font-size:13px;color:var(--t2);padding:5px 0 5px 14px;border-bottom:1px solid var(--b);position:relative;line-height:1.6;}
+.ec-body ul li:last-child{border:none;}
+.ec-body ul li::before{content:'';position:absolute;left:0;top:.78em;width:5px;height:1px;background:var(--t3);}
+.ec-body ul li strong{color:var(--t);font-weight:500;}
+.ec-foot{display:flex;justify-content:space-between;align-items:center;padding:10px 24px;border-top:1px solid var(--b);}
+.ec-date{font-size:10px;color:var(--t3);font-family:var(--mono);}
+.ec-tags{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;}
+.ec-tag{font-size:9px;color:var(--t3);border:1px solid var(--b2);padding:2px 8px;}
+ 
+/* BELOW-FOLD PAGES */
+.page{min-height:100vh;padding:100px 56px;display:flex;align-items:center;justify-content:center;border-top:1px solid var(--b);}
+.page-inner{max-width:900px;width:100%;}
+.pg-eye{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--t3);margin-bottom:14px;}
+.pg-h{font-size:clamp(1.8rem,3.5vw,3rem);font-weight:600;letter-spacing:-.04em;color:#fff;line-height:1.05;margin-bottom:48px;}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--b);}
+.rc{background:#000;padding:32px 28px;transition:background .2s;pointer-events:all;}
+.rc:hover{background:#080808;}
+.rc-b{font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-family:var(--mono);margin-bottom:10px;}
+.rc-b.g{color:var(--g);}.rc-b.a{color:#ffcc00;}.rc-b.b{color:#4af;}.rc-b.w{color:var(--t3);}
+.rc-n{font-size:16px;font-weight:600;letter-spacing:-.02em;color:#fff;margin-bottom:10px;line-height:1.25;}
+.rc-d{font-size:13px;color:var(--t2);line-height:1.75;margin-bottom:14px;}
+.rc-lk{font-size:11px;color:var(--t3);text-decoration:none;letter-spacing:.04em;transition:color .2s;pointer-events:all;}
+.rc-lk:hover{color:var(--t);}
+.sk-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px 56px;margin-bottom:48px;}
+.skr{}.skh{display:flex;justify-content:space-between;margin-bottom:6px;font-size:12px;}
+.skn{color:var(--t2);}.skp{color:var(--t3);font-family:var(--mono);font-size:11px;}
+.sk-track{height:1px;background:rgba(255,255,255,.07);}
+.sk-fill{height:100%;background:rgba(255,255,255,.5);transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.16,1,.3,1);}
+.cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--b);}
+.cert{background:#000;padding:20px 22px;}
+.cert-i{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);font-family:var(--mono);margin-bottom:4px;}
+.cert-n{font-size:13px;color:var(--t);font-weight:500;}
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+.c-intro{font-size:15px;color:var(--t2);line-height:1.8;margin-bottom:28px;font-weight:300;}
+.c-intro strong{color:var(--t);font-weight:500;}
+.c-rows{display:flex;flex-direction:column;gap:1px;background:var(--b);}
+.c-row{display:flex;align-items:center;gap:12px;padding:12px 16px;text-decoration:none;background:#000;transition:background .2s;pointer-events:all;}
+.c-row:hover{background:#080808;}
+.c-type{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);min-width:44px;font-family:var(--mono);}
+.c-val{font-size:12px;color:var(--t2);}
+.f-wrap{display:flex;flex-direction:column;gap:9px;}
+.f-grp{display:flex;flex-direction:column;gap:4px;}
+.f-lbl{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);}
+.f-in{background:#080808;border:1px solid var(--b);color:var(--t);font-family:var(--sans);font-size:12px;padding:10px 13px;outline:none;transition:border-color .2s;}
+.f-in:focus{border-color:rgba(0,229,160,.3);}
+.f-ta{resize:vertical;min-height:90px;}
+.f-sb{font-family:var(--sans);font-size:12px;color:#000;background:#fff;border:none;padding:11px 22px;cursor:pointer;font-weight:500;transition:background .2s;align-self:flex-start;}
+.f-sb:hover{background:var(--g);}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s,transform .65s;}
+.reveal.vis{opacity:1;transform:none;}
+footer{border-top:1px solid var(--b);padding:22px 56px;display:flex;justify-content:space-between;font-size:11px;color:var(--t3);}
+footer a{color:var(--t3);text-decoration:none;transition:color .2s;}
+footer a:hover{color:var(--t);}
+.fl{display:flex;gap:20px;}
+ 
+@media(max-width:860px){
+  nav{padding:0 24px;}.nav-links{display:none;}
+  #h-hero{left:24px;max-width:calc(100vw - 48px);}
+  #scue{left:24px;}
+  .ec.left,.ec.right{left:16px;right:16px;max-width:calc(100vw - 32px);}
+  .page{padding:72px 24px;}
+  .res-grid,.sk-grid,.cert-grid,.contact-layout{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:12px;padding:20px 24px;}
 }
 </style>
 </head>
 <body>
-
-<canvas id="matrix-canvas"></canvas>
-
-<!-- TICKER -->
-<div class="ticker-wrap"><div class="ticker-track" id="ticker"></div></div>
-
-<!-- NAV -->
+<div id="cur"><div id="cd"></div><div id="cr"></div></div>
+<div id="bar"></div>
+ 
 <nav>
-  <div class="nav-logo">Shivam<span>.</span>Shah</div>
-  <div class="nav-links">
-    <a href="#experience">Experience</a>
-    <a href="#projects">Research</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
+  <div class="logo">Shivam<span>.</span>Shah</div>
+  <div style="display:flex;align-items:center;gap:36px;">
+    <div class="nav-links">
+      <a onclick="goTo(0)">Home</a>
+      <a onclick="goTo(.2)">City</a>
+      <a onclick="goTo(.38)">Experience</a>
+      <a onclick="document.getElementById('res-pg').scrollIntoView({behavior:'smooth'})">Research</a>
+      <a onclick="document.getElementById('con-pg').scrollIntoView({behavior:'smooth'})">Contact</a>
+    </div>
+    <div class="nav-dot"><div class="pulse"></div><span>Open to opportunities</span></div>
   </div>
-  <div class="nav-status"><span class="dot"></span><span>OPEN TO OPPORTUNITIES</span></div>
 </nav>
-
-<!-- HERO -->
-<section class="hero" style="max-width:1300px">
-  <div class="reveal">
-    <div class="hero-eyebrow">Quant Researcher · Brunel University London</div>
-    <h1>Shivam<br>Shah<span class="cursor"></span></h1>
-    <div class="hero-role">> Monte Carlo · Algorithmic Trading · Stochastic Modelling</div>
-    <p class="hero-desc">
-      Aerospace Engineering student at Brunel (expected <strong>First Class Honours</strong>) building systematic trading strategies, stochastic risk models, and adversarial market intelligence frameworks. Founder of Brunel's <strong>Quantitative Trading Society</strong>. Published on <strong>SSRN &amp; arXiv</strong>.
-    </p>
-    <div class="hero-meta">
-      <span class="meta-chip">Leicester, UK</span>
-      <span class="meta-chip">Python · C++ · R</span>
-      <span class="meta-chip">SSRN Published</span>
-      <span class="meta-chip">Bloomberg Certified</span>
+ 
+<div id="stage">
+ <div id="sticky">
+  <canvas id="c3d"></canvas>
+ 
+  <!-- HERO -->
+  <div id="h-hero" class="hud" style="opacity:1;">
+    <div class="h-tag">Quantitative Researcher · Brunel University London</div>
+    <h1>Shivam<br><span class="dim">Shah</span></h1>
+    <p class="sub">Aerospace Engineering student building <strong>stochastic risk models</strong>, Monte Carlo simulation engines, and adversarial market intelligence frameworks. Published on <strong>SSRN &amp; arXiv, 2026</strong>.</p>
+    <div class="chips">
+      <span class="chip">Python · C++ · R</span>
+      <span class="chip">Monte Carlo</span>
+      <span class="chip">SSRN Published</span>
+      <span class="chip">Bloomberg Certified</span>
+      <span class="chip">Leicester, UK</span>
     </div>
-    <div class="hero-actions">
-      <a href="#contact" class="btn-p">Get in Touch</a>
-      <a href="#projects" class="btn-s">View Research</a>
-    </div>
-  </div>
-  <div class="hero-panel reveal" style="transition-delay:.15s">
-    <div class="ph">
-      <span class="ph-title">// monte_carlo_reserve.py</span>
-      <div class="ph-dots">
-        <div class="ph-dot" style="background:#ff4d6a"></div>
-        <div class="ph-dot" style="background:#f0a500"></div>
-        <div class="ph-dot" style="background:#00e5a0"></div>
-      </div>
-    </div>
-    <div class="pb">
-      <div class="pstats">
-        <div>
-          <div class="pstat-l">Paths</div>
-          <div class="pstat-v" id="paths-val">20k</div>
-        </div>
-        <div>
-          <div class="pstat-l">Insolvency ↓</div>
-          <div class="pstat-v r">−45%</div>
-        </div>
-        <div>
-          <div class="pstat-l">P&amp;L Var ↓</div>
-          <div class="pstat-v a">−30%</div>
-        </div>
-      </div>
-      <div class="chart-wrap"><canvas id="mc-chart"></canvas></div>
-    </div>
-    <div class="code-block">
-<span class="cm"># Goshalla charity reserve model</span>
-<span class="kw">def</span> <span class="fn">run_simulation</span>(paths=<span class="str">20_000</span>):
-    reserve = <span class="fn">monte_carlo</span>(paths, floor=<span class="str">21_000</span>)
-    hedging = <span class="fn">variance_hedge</span>(reserve, pct=<span class="str">.30</span>)
-    <span class="kw">return</span> reserve, hedging <span class="cm"># £8k/yr downside</span>
+    <div class="btns">
+      <a href="#" onclick="goTo(.38)" class="bw">View experience</a>
+      <a href="https://github.com/2404Shiv" target="_blank" class="bo">GitHub ↗</a>
     </div>
   </div>
-</section>
-
-<!-- STATS STRIP -->
-<div class="stats-strip">
-  <div class="stats-inner">
-    <div class="stat-cell reveal">
-      <div class="stat-n"><span class="u">£</span><span class="count" data-target="260">0</span><span class="u">k+</span></div>
-      <div class="stat-d">Raised &amp; managed for Goshalla charity</div>
+  <div id="scue"><span>Scroll to enter London</span><div class="sline"></div></div>
+ 
+  <!-- APPROACH LABEL -->
+  <div id="h-approach" class="hud" style="top:42%;left:50%;transform:translate(-50%,-50%);">
+    <div class="city-n">London</div>
+    <div class="city-s">City of London · Financial District</div>
+    <div class="city-c" id="alt-lbl">Altitude: 8,400m</div>
+  </div>
+ 
+  <!-- MARKETS -->
+  <div id="mkts">
+    <div class="mk"><span class="sym">LSE</span><span class="up" id="m-lon">+0.4%</span></div>
+    <div class="mk"><span class="sym">S&P 500</span><span class="up" id="m-sp">+0.2%</span></div>
+    <div class="mk"><span class="sym">NIKKEI</span><span class="up" id="m-nk">+1.1%</span></div>
+    <div class="mk"><span class="sym">HSI</span><span class="dn" id="m-hk">−0.3%</span></div>
+    <div class="mk"><span class="sym">DAX</span><span class="up" id="m-dx">+0.8%</span></div>
+    <div class="mk"><span class="sym">VIX</span><span class="dn" id="m-vx">14.2</span></div>
+    <div class="mk"><span class="sym">GBP/USD</span><span class="up">1.2741</span></div>
+  </div>
+ 
+  <!-- EXP 1 -->
+  <div id="e1" class="ec left" style="top:50%;transform:translateY(-50%) translateX(-20px);">
+    <div class="ec-top">
+      <div class="ec-num">[ 01 / 05 ] · LEICESTER, UK</div>
+      <div class="ec-role">Co-Founder &amp; Financial Analyst</div>
+      <div class="ec-org">Goshalla · Registered Charity · Aug 2013 – Present</div>
     </div>
-    <div class="stat-cell reveal" style="transition-delay:.1s">
-      <div class="stat-n"><span class="count" data-target="30">0</span><span class="u">+</span></div>
-      <div class="stat-d">Members in Brunel Quant Trading Society</div>
+    <div class="ec-metrics">
+      <div class="ecm"><div class="ecm-l">Insolvency ↓</div><div class="ecm-v g">−45%</div></div>
+      <div class="ecm"><div class="ecm-l">P&L Var ↓</div><div class="ecm-v g">−30%</div></div>
+      <div class="ecm"><div class="ecm-l">Capital</div><div class="ecm-v a">£260k+</div></div>
     </div>
-    <div class="stat-cell reveal" style="transition-delay:.2s">
-      <div class="stat-n"><span class="u">#</span><span class="count" data-target="1">0</span></div>
-      <div class="stat-d">LIBF Global Trading Competition team rank (10k participants)</div>
+    <div class="ec-body"><ul>
+      <li><strong>4,000+ annual participants</strong>, 30+ volunteers, £260k+ raised for long-term animal sanctuary.</li>
+      <li><strong>C++/Python Monte Carlo</strong> across 20,000 paths — insolvency risk −45%, £21k cash floor set.</li>
+      <li>Hedging framework: <strong>P&L variance −30%</strong>, £8k/yr downside protection.</li>
+      <li>Valued <strong>£157k shelter build</strong> via DCF (9% WACC): +£22k NPV, 12% IRR.</li>
+    </ul></div>
+    <div class="ec-foot"><span class="ec-date">Aug 2013 – Present</span><div class="ec-tags"><span class="ec-tag">C++</span><span class="ec-tag">Python</span><span class="ec-tag">Monte Carlo</span><span class="ec-tag">DCF</span></div></div>
+  </div>
+ 
+  <!-- EXP 2 -->
+  <div id="e2" class="ec right" style="top:50%;transform:translateY(-50%) translateX(20px);">
+    <div class="ec-top">
+      <div class="ec-num">[ 02 / 05 ] · SKEGNESS, UK</div>
+      <div class="ec-role">Financial Director</div>
+      <div class="ec-org">Meadowscourt Care Home · Apr 2024 – Present</div>
     </div>
-    <div class="stat-cell reveal" style="transition-delay:.3s">
-      <div class="stat-n"><span class="count" data-target="4">0</span><span class="u">k+</span></div>
-      <div class="stat-d">Annual event participants, Goshalla</div>
+    <div class="ec-metrics">
+      <div class="ecm"><div class="ecm-l">Reporting</div><div class="ecm-v g">−94%</div></div>
+      <div class="ecm"><div class="ecm-l">Manual Work</div><div class="ecm-v g">−4.5hr/wk</div></div>
+      <div class="ecm"><div class="ecm-l">Budget</div><div class="ecm-v a">£865k</div></div>
+    </div>
+    <div class="ec-body"><ul>
+      <li><strong>C++ Monte Carlo engine</strong> for stochastic liquidity and contract-risk modelling.</li>
+      <li><strong>Python/SQL ETL pipelines</strong>: 72hr → 4hr month-end reporting, 100% data integrity.</li>
+      <li>Stochastic cash-flow models managing <strong>£865k operational budget</strong>.</li>
+    </ul></div>
+    <div class="ec-foot"><span class="ec-date">Apr 2024 – Present</span><div class="ec-tags"><span class="ec-tag">C++</span><span class="ec-tag">Python</span><span class="ec-tag">SQL</span><span class="ec-tag">ETL</span></div></div>
+  </div>
+ 
+  <!-- EXP 3 -->
+  <div id="e3" class="ec left" style="top:50%;transform:translateY(-50%) translateX(-20px);">
+    <div class="ec-top">
+      <div class="ec-num">[ 03 / 05 ] · BRUNEL UNIVERSITY LONDON</div>
+      <div class="ec-role">Founder — Quantitative Trading Society</div>
+      <div class="ec-org">Brunel University London · Jan 2024 – Present</div>
+    </div>
+    <div class="ec-metrics">
+      <div class="ecm"><div class="ecm-l">Members</div><div class="ecm-v w">30+</div></div>
+      <div class="ecm"><div class="ecm-l">Focus</div><div class="ecm-v g">Algo Trading</div></div>
+      <div class="ecm"><div class="ecm-l">Status</div><div class="ecm-v a">Active</div></div>
+    </div>
+    <div class="ec-body"><ul>
+      <li>Founded and lead Brunel's <strong>student quantitative trading society</strong> — 30+ active members.</li>
+      <li>Teaching <strong>algorithmic trading, risk management, strategy validation</strong>, and market microstructure.</li>
+      <li>Only society of its kind at Brunel — connecting financial theory with systematic practice.</li>
+    </ul></div>
+    <div class="ec-foot"><span class="ec-date">Jan 2024 – Present</span><div class="ec-tags"><span class="ec-tag">Leadership</span><span class="ec-tag">Algo Trading</span><span class="ec-tag">Teaching</span></div></div>
+  </div>
+ 
+  <!-- EXP 4 -->
+  <div id="e4" class="ec right" style="top:50%;transform:translateY(-50%) translateX(20px);">
+    <div class="ec-top">
+      <div class="ec-num">[ 04 / 05 ] · LIBF GLOBAL COMPETITION</div>
+      <div class="ec-role">Student Trader · <span style="color:var(--g)">Ranked #1 / 10,000</span></div>
+      <div class="ec-org">LIBF Global Trading Competition · 2021</div>
+    </div>
+    <div class="ec-metrics">
+      <div class="ecm"><div class="ecm-l">Final Rank</div><div class="ecm-v g">#1</div></div>
+      <div class="ecm"><div class="ecm-l">Participants</div><div class="ecm-v w">10,000</div></div>
+      <div class="ecm"><div class="ecm-l">Percentile</div><div class="ecm-v a">Top 0.01%</div></div>
+    </div>
+    <div class="ec-body"><ul>
+      <li>Built and deployed <strong>systematic trading strategies</strong> with dynamic risk management and capital allocation.</li>
+      <li>Analysed equity and derivative instruments across <strong>volatile market regimes</strong>.</li>
+      <li>Demonstrated robust <strong>risk-adjusted outperformance</strong> under live market conditions.</li>
+    </ul></div>
+    <div class="ec-foot"><span class="ec-date">Nov 2021 – Apr 2021</span><div class="ec-tags"><span class="ec-tag">Equities</span><span class="ec-tag">Derivatives</span><span class="ec-tag">Risk Mgmt</span></div></div>
+  </div>
+ 
+  <!-- EXP 5 -->
+  <div id="e5" class="ec left" style="top:50%;transform:translateY(-50%) translateX(-20px);">
+    <div class="ec-top">
+      <div class="ec-num">[ 05 / 05 ] · BRUNEL UNIVERSITY LONDON</div>
+      <div class="ec-role">Team Leader · <span style="color:var(--g)">1st Place</span></div>
+      <div class="ec-org">READY Program · Sep – Dec 2025</div>
+    </div>
+    <div class="ec-metrics">
+      <div class="ecm"><div class="ecm-l">Result</div><div class="ecm-v g">1st Place</div></div>
+      <div class="ecm"><div class="ecm-l">Recognition</div><div class="ecm-v w">Mayor of London</div></div>
+      <div class="ecm"><div class="ecm-l">Year</div><div class="ecm-v a">2025</div></div>
+    </div>
+    <div class="ec-body"><ul>
+      <li>Modelled a <strong>resource-constrained deployment system</strong> for Afghan IDP camps.</li>
+      <li>Led team to <strong>1st place</strong> — selected to present to the <strong>Mayor of London</strong>.</li>
+      <li>Applied systems engineering and optimisation to a live humanitarian logistics challenge.</li>
+    </ul></div>
+    <div class="ec-foot"><span class="ec-date">Sep – Dec 2025</span><div class="ec-tags"><span class="ec-tag">Systems Eng.</span><span class="ec-tag">Optimisation</span></div></div>
+  </div>
+ 
+ </div>
+</div>
+ 
+<!-- BELOW FOLD -->
+<div id="res-pg" class="page">
+  <div class="page-inner">
+    <div class="pg-eye">Research &amp; Projects</div>
+    <h2 class="pg-h reveal">Published work.<br>Open-source tools.</h2>
+    <div class="res-grid">
+      <div class="rc reveal"><div class="rc-b a">SSRN · arXiv · Jan 2026</div><div class="rc-n">Adversarial Market Intelligence: Stress Amplification &amp; Self-Healing in Stochastic Models</div><div class="rc-d">Adversarial MC framework — tail-risk amplification, model fragility, non-linear failure modes. Quantified VaR, ES, drawdown recovery across adversarial regimes.</div><a href="https://ssrn.com" target="_blank" class="rc-lk">Read on SSRN ↗</a></div>
+      <div class="rc reveal"><div class="rc-b g">Open Source · Python</div><div class="rc-n">T+1 Copilot — SEC Settlement &amp; Affirmation Alert System</div><div class="rc-d">Real-time settlement risk monitoring — SEC T+1 deadlines, automated triggers for failed allocations, full-stack open-source on GitHub.</div><a href="https://github.com/2404Shiv" target="_blank" class="rc-lk">View on GitHub ↗</a></div>
+      <div class="rc reveal"><div class="rc-b b">Reinforcement Learning · R</div><div class="rc-n">DeepLOBMarketMkr — Execution &amp; Microstructure Simulator</div><div class="rc-d">RL agent optimising queue position under non-stationary LOB dynamics. Outperformed GLM/RF baselines.</div><a href="https://github.com/2404Shiv" target="_blank" class="rc-lk">View on GitHub ↗</a></div>
+      <div class="rc reveal"><div class="rc-b w">Aerospace · Python</div><div class="rc-n">Autonomous Robot Path Planner</div><div class="rc-d">Ultrasonic feedback and real-time path planning. Control-theoretic stability and optimisation under uncertainty.</div></div>
     </div>
   </div>
 </div>
-
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="sec-label">01 — Experience</div>
-  <h2>Professional &amp; Research Work</h2>
-  <div class="exp-list">
-
-    <div class="exp-card reveal" style="--accent:var(--green)">
-      <div>
-        <div class="exp-role">Co-Founder &amp; Financial Analyst</div>
-        <div class="exp-org">Goshalla · Leicester (Registered Charity)</div>
-        <ul class="exp-bullets">
-          <li>Built and led a UK-registered charity with <strong>4,000+ annual participants</strong>, 30+ active volunteers, £260k+ raised supporting a long-term animal sanctuary.</li>
-          <li>Developed a <strong>C++/Python Monte Carlo reserve policy model</strong> across 20k paths managing £38–51k liquidity risk — reduced insolvency risk by <strong>45%</strong>, set £21k cash-reserve floor.</li>
-          <li>Built a <strong>hedging framework reducing P&amp;L variance by 30%</strong>, improving liquidity resilience with £8k/yr downside protection.</li>
-          <li>Valued a <strong>£157k shelter build</strong> using a C++/Python DCF framework (9% WACC), achieving +£22k NPV, 12% IRR, &lt;5-year payback.</li>
-          <li>Owned end-to-end quantitative models from design through validation, deployment, and live performance monitoring.</li>
-        </ul>
-        <div class="exp-tags"><span class="tag">C++</span><span class="tag">Python</span><span class="tag">Monte Carlo</span><span class="tag">DCF</span><span class="tag">Risk Modelling</span></div>
-      </div>
-      <div class="exp-date">Aug 2013 – Present</div>
+ 
+<div class="page" style="background:#030303;">
+  <div class="page-inner">
+    <div class="pg-eye">Skills &amp; Certifications</div>
+    <h2 class="pg-h reveal">The full stack.</h2>
+    <div class="sk-grid">
+      <div class="skr reveal"><div class="skh"><span class="skn">Python (Pandas / NumPy / SciPy)</span><span class="skp">96%</span></div><div class="sk-track"><div class="sk-fill" data-w=".96"></div></div></div>
+      <div class="skr reveal"><div class="skh"><span class="skn">C++ (Simulation / Execution)</span><span class="skp">85%</span></div><div class="sk-track"><div class="sk-fill" data-w=".85"></div></div></div>
+      <div class="skr reveal"><div class="skh"><span class="skn">Stochastic Modelling / Monte Carlo</span><span class="skp">92%</span></div><div class="sk-track"><div class="sk-fill" data-w=".92"></div></div></div>
+      <div class="skr reveal"><div class="skh"><span class="skn">R (Statistical Computing)</span><span class="skp">80%</span></div><div class="sk-track"><div class="sk-fill" data-w=".80"></div></div></div>
+      <div class="skr reveal"><div class="skh"><span class="skn">Machine Learning / RL</span><span class="skp">82%</span></div><div class="sk-track"><div class="sk-fill" data-w=".82"></div></div></div>
+      <div class="skr reveal"><div class="skh"><span class="skn">Risk Analysis (VaR / ES)</span><span class="skp">88%</span></div><div class="sk-track"><div class="sk-fill" data-w=".88"></div></div></div>
+      <div class="skr reveal"><div class="skh"><span class="skn">SQL / ETL Pipelines</span><span class="skp">78%</span></div><div class="sk-track"><div class="sk-fill" data-w=".78"></div></div></div>
+      <div class="skr reveal"><div class="skh"><span class="skn">HTML / CSS / JavaScript</span><span class="skp">80%</span></div><div class="sk-track"><div class="sk-fill" data-w=".80"></div></div></div>
     </div>
-
-    <div class="exp-card reveal" style="--accent:var(--blue)">
-      <div>
-        <div class="exp-role">Financial Director (Part-time)</div>
-        <div class="exp-org">Meadowscourt Care Home · Skegness</div>
-        <ul class="exp-bullets">
-          <li>Architected a <strong>C++ Monte Carlo simulation engine</strong> for stochastic liquidity and contract-risk modelling; delivered data-driven insights enabling annual optimisation strategy.</li>
-          <li>Engineered C++ and Python variance models to manage a <strong>£865k operational budget</strong>, eliminating 4.5 hours/week of manual volatility analysis.</li>
-          <li>Deployed <strong>Python/SQL ETL pipelines</strong> with embedded C++ logic to automate compliance and audit protocols — reduced month-end reporting from 72 hours to 4 hours with 100% data integrity.</li>
-          <li>Applied stochastic cash-flow models integrating an <strong>arbitrage strategy for feed commodities</strong> cutting 4.5 hours manual workload/week.</li>
-        </ul>
-        <div class="exp-tags"><span class="tag">C++</span><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">ETL</span><span class="tag">Stochastic Models</span></div>
-      </div>
-      <div class="exp-date">Apr 2024 – Present</div>
+    <div class="cert-grid">
+      <div class="cert reveal"><div class="cert-i">MITx</div><div class="cert-n">Mathematical Methods for Quantitative Finance</div></div>
+      <div class="cert reveal"><div class="cert-i">WorldQuant University</div><div class="cert-n">Applied Data Science Lab</div></div>
+      <div class="cert reveal"><div class="cert-i">Bloomberg</div><div class="cert-n">BMC · ESG · Equity · Fixed Income · Excel Add-In</div></div>
+      <div class="cert reveal"><div class="cert-i">Stanford · Oxford · Harvard · MIT</div><div class="cert-n">ML, Deep Learning, OATML, CS109xa, 6.262J, 15.083J</div></div>
     </div>
-
-    <div class="exp-card reveal" style="--accent:var(--amber)">
-      <div>
-        <div class="exp-role">Founder</div>
-        <div class="exp-org">Quantitative Trading Society · Brunel University London</div>
-        <ul class="exp-bullets">
-          <li>Founded and led a student-run quant trading society with <strong>30+ active members</strong>, connecting financial theory with algorithmic trading practice.</li>
-          <li>Teaching algorithmic and quantitative trading fundamentals — risk management, strategy validation, and market microstructure.</li>
-        </ul>
-        <div class="exp-tags"><span class="tag">Algo Trading</span><span class="tag">Market Microstructure</span><span class="tag">Teaching</span></div>
-      </div>
-      <div class="exp-date">Jan 2024 – Present</div>
-    </div>
-
-    <div class="exp-card reveal" style="--accent:var(--green)">
-      <div>
-        <div class="exp-role">Student Team · Ranked #1 / 10,000 Participants</div>
-        <div class="exp-org">LIBF Global Trading Competition · Leicester</div>
-        <ul class="exp-bullets">
-          <li>Built and deployed <strong>systematic trading strategies</strong> with dynamic risk management and capital allocation.</li>
-          <li>Analysed equity and derivative instruments, implementing systematic strategies with risk controls across volatile market regimes.</li>
-          <li>Demonstrated robust <strong>risk-adjusted performance</strong> under volatile market conditions.</li>
-        </ul>
-        <div class="exp-tags"><span class="tag">Equities</span><span class="tag">Derivatives</span><span class="tag">Risk Management</span><span class="tag">Systematic Trading</span></div>
-      </div>
-      <div class="exp-date">Nov 2021 – Apr 2021</div>
-    </div>
-
-    <div class="exp-card reveal" style="--accent:var(--blue)">
-      <div>
-        <div class="exp-role">Team Leader · 1st Place</div>
-        <div class="exp-org">READY Program · Brunel University London</div>
-        <ul class="exp-bullets">
-          <li>Selected to model and engineer a <strong>resource-constrained deployment system</strong> for Afghan IDP camps.</li>
-          <li>Resulted in being selected to attend a formal meeting with the <strong>Mayor of London</strong>.</li>
-        </ul>
-        <div class="exp-tags"><span class="tag">Systems Engineering</span><span class="tag">Resource Optimisation</span></div>
-      </div>
-      <div class="exp-date">Sep 2025 – Dec 2025</div>
-    </div>
-
   </div>
-</section>
-
-<!-- PROJECTS / RESEARCH -->
-<section id="projects">
-  <div class="sec-label">02 — Research &amp; Projects</div>
-  <h2>Published Work &amp; Open Source</h2>
-  <div class="proj-grid">
-
-    <div class="proj-card reveal">
-      <div class="proj-idx">[R001]</div>
-      <div class="proj-badge amber">SSRN · arXiv Preprint · Jan 2026</div>
-      <div class="proj-name">Adversarial Market Intelligence: Stress Amplification &amp; Iterative Self-Healing in Stochastic Market Models</div>
-      <div class="proj-desc">Developed an adversarial Monte Carlo stress-testing framework to analyse model fragility, tail-risk amplification, and non-linear failure modes in stochastic markets. Implemented iterative adaptive stabilisation layers and quantified tail-risk amplification on VaR, ES, and drawdown recovery across adversarial stress regimes.</div>
-      <div class="exp-tags"><span class="tag">Monte Carlo</span><span class="tag">VaR</span><span class="tag">Stress Testing</span><span class="tag">Python</span></div>
-      <a href="https://ssrn.com" class="proj-link" target="_blank">↗ SSRN</a>
-    </div>
-
-    <div class="proj-card reveal" style="transition-delay:.1s">
-      <div class="proj-idx">[P001]</div>
-      <div class="proj-badge">Open Source · Python</div>
-      <div class="proj-name">T+1 Copilot — Real-time SEC Settlement &amp; Affirmation Alert System</div>
-      <div class="proj-desc">Engineered real-time settlement risk monitoring system tracking SEC T+1 allocation deadlines across broker workflows. Built robust deadline-tracking logic with automated notification triggers for failed allocations or upcoming deadlines. Open-source on GitHub.</div>
-      <div class="exp-tags"><span class="tag">Python</span><span class="tag">SEC Compliance</span><span class="tag">T+1</span><span class="tag">FinTech</span></div>
-      <a href="https://github.com/2404Shiv" class="proj-link" target="_blank">↗ GitHub</a>
-    </div>
-
-    <div class="proj-card reveal" style="transition-delay:.15s">
-      <div class="proj-idx">[P002]</div>
-      <div class="proj-badge blue">Reinforcement Learning · R</div>
-      <div class="proj-name">DeepLOBMarketMkr — Adversarial Execution &amp; Microstructure Resilience Simulator</div>
-      <div class="proj-desc">Trained reinforcement learning execution agent to optimise queue position and execution cost under non-stationary order-book dynamics. Benchmarked RL against GLM/RF baselines, demonstrating superior performance under non-stationary LOB conditions.</div>
-      <div class="exp-tags"><span class="tag">R</span><span class="tag">Reinforcement Learning</span><span class="tag">LOB</span><span class="tag">Market Making</span></div>
-      <a href="https://github.com/2404Shiv" class="proj-link" target="_blank">↗ GitHub</a>
-    </div>
-
-    <div class="proj-card reveal" style="transition-delay:.2s">
-      <div class="proj-idx">[P003]</div>
-      <div class="proj-badge">Aerospace · Python</div>
-      <div class="proj-name">Autonomous Robot Path Planner — Ultrasonic Feedback &amp; Real-Time Navigation</div>
-      <div class="proj-desc">Built an autonomous Python robot using ultrasonic feedback and real-time path planning as part of BEng Aerospace Engineering coursework. Integrates control-theoretic approaches to stability, optimisation, and system response under uncertainty.</div>
-      <div class="exp-tags"><span class="tag">Python</span><span class="tag">Control Theory</span><span class="tag">Robotics</span><span class="tag">Aerospace</span></div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="sec-label">03 — Background</div>
-  <h2>About Me</h2>
-  <div class="about-grid">
-    <div class="about-text reveal">
-      <p>I'm a <strong>BEng Aerospace Engineering</strong> student at Brunel University London (expected First Class Honours, 2027), with a deep focus on quantitative finance, stochastic modelling, and algorithmic trading systems.</p>
-      <p>My work spans <strong>Monte Carlo simulation, reinforcement learning execution agents, and adversarial stress-testing frameworks</strong> — applied to both financial systems and resource-constrained engineering problems. I published my first paper on SSRN and arXiv in January 2026.</p>
-      <p>Outside of research, I founded and lead Brunel's <strong>Quantitative Trading Society</strong>, currently with 30+ members, and have competed in the LIBF Global Trading Competition reaching <strong>#1 out of 10,000 participants</strong>. I'm studying at Tampere University (Experimental Economics) and hold certifications from <strong>MIT, Stanford, Bloomberg, and WorldQuant</strong>.</p>
-      <div class="skills-section">
-        <div class="skill-row"><span class="skill-name">Python (Pandas/NumPy/SciPy)</span><div class="skill-bar"><div class="skill-fill" data-w=".96"></div></div><span class="skill-val">96%</span></div>
-        <div class="skill-row"><span class="skill-name">C++ (Simulation/HFT)</span><div class="skill-bar"><div class="skill-fill" data-w=".85"></div></div><span class="skill-val">85%</span></div>
-        <div class="skill-row"><span class="skill-name">Stochastic Modelling / MC</span><div class="skill-bar"><div class="skill-fill" data-w=".92"></div></div><span class="skill-val">92%</span></div>
-        <div class="skill-row"><span class="skill-name">R (Statistical Computing)</span><div class="skill-bar"><div class="skill-fill" data-w=".80"></div></div><span class="skill-val">80%</span></div>
-        <div class="skill-row"><span class="skill-name">Machine Learning / RL</span><div class="skill-bar"><div class="skill-fill" data-w=".82"></div></div><span class="skill-val">82%</span></div>
-        <div class="skill-row"><span class="skill-name">Risk Analysis (VaR / ES)</span><div class="skill-bar"><div class="skill-fill" data-w=".88"></div></div><span class="skill-val">88%</span></div>
-        <div class="skill-row"><span class="skill-name">SQL / ETL Pipelines</span><div class="skill-bar"><div class="skill-fill" data-w=".78"></div></div><span class="skill-val">78%</span></div>
+</div>
+ 
+<div id="con-pg" class="page">
+  <div class="page-inner">
+    <div class="pg-eye">Contact</div>
+    <h2 class="pg-h reveal">Open to<br>opportunities.</h2>
+    <div class="contact-layout">
+      <div class="reveal">
+        <p class="c-intro">Seeking <strong>internships, research collaborations, and graduate roles</strong> at quantitative funds, prop trading firms, and financial research organisations.</p>
+        <div class="c-rows">
+          <a href="mailto:shivamshah1@hotmail.co.uk" class="c-row"><span class="c-type">Email</span><span class="c-val">shivamshah1@hotmail.co.uk</span></a>
+          <a href="tel:+447377804366" class="c-row"><span class="c-type">Phone</span><span class="c-val">+44 7377 804366</span></a>
+          <a href="https://github.com/2404Shiv" target="_blank" class="c-row"><span class="c-type">GitHub</span><span class="c-val">github.com/2404Shiv</span></a>
+          <a href="https://ssrn.com" target="_blank" class="c-row"><span class="c-type">SSRN</span><span class="c-val">Adversarial Market Intelligence Paper</span></a>
+        </div>
       </div>
-    </div>
-    <div class="panels reveal" style="transition-delay:.15s">
-      <div class="info-panel" style="--accent:var(--green)">
-        <h3>// Education</h3>
-        <ul class="info-list">
-          <li>BEng Aerospace Engineering<span>Brunel · 2024–2027</span></li>
-          <li>Experimental Economics<span>Tampere Univ · 2026–</span></li>
-          <li>A-Level: A* Maths, A* Physics, A* Chemistry, A* Further Maths<span>Aug 2024</span></li>
-          <li>GCSE: 9999999988887<span>Aug 2022</span></li>
-        </ul>
-      </div>
-      <div class="info-panel" style="--accent:var(--amber)">
-        <h3>// Certifications</h3>
-        <ul class="info-list">
-          <li>Mathematical Methods for Quant Finance<span>MITx</span></li>
-          <li>Applied Data Science Lab<span>WorldQuant Univ.</span></li>
-          <li>Bloomberg BMC / ESG / Equity / Fixed Income<span>Bloomberg</span></li>
-          <li>Stanford ML · Oxford OATML<span>Self-Study</span></li>
-          <li>HarvardX CS109xa · MIT 6.262J / 15.083J<span>Audited</span></li>
-        </ul>
-      </div>
-      <div class="info-panel" style="--accent:var(--blue)">
-        <h3>// Tools &amp; Stack</h3>
-        <ul class="info-list">
-          <li>Core<span>Python · C++ · R · SQL · MATLAB</span></li>
-          <li>ML/DL<span>PyTorch · Scikit-learn · GLM/RF</span></li>
-          <li>Quant<span>Monte Carlo · VaR · Stochastic Calc</span></li>
-          <li>Market Data<span>Bloomberg Terminal</span></li>
-          <li>Infra<span>Git · Linux/Bash · Docker</span></li>
-        </ul>
-      </div>
-      <div class="info-panel" style="--accent:var(--green)">
-        <h3>// Interests</h3>
-        <ul class="info-list">
-          <li>Financial Analysis<span></span></li>
-          <li>Algorithmic Trading<span></span></li>
-          <li>Machine Learning<span></span></li>
-          <li>Chess<span></span></li>
-        </ul>
+      <div class="reveal" style="transition-delay:.12s;">
+        <div class="f-wrap">
+          <div class="f-grp"><label class="f-lbl">Name</label><input class="f-in" type="text" placeholder="Jane Smith"/></div>
+          <div class="f-grp"><label class="f-lbl">Email</label><input class="f-in" type="email" placeholder="jane@fund.com"/></div>
+          <div class="f-grp"><label class="f-lbl">Message</label><textarea class="f-in f-ta" placeholder="Tell me about the opportunity..."></textarea></div>
+          <button class="f-sb" id="f-btn">Send message</button>
+        </div>
       </div>
     </div>
   </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="sec-label">04 — Connect</div>
-  <h2>Get in Touch</h2>
-  <div class="contact-grid">
-    <div class="reveal">
-      <p class="contact-intro">Open to internships, research collaborations, and graduate opportunities at quant funds, prop trading firms, and financial research organisations. Currently based in Leicester, UK.</p>
-      <div class="contact-links">
-        <a href="mailto:shivamshah1@hotmail.co.uk" class="c-link">
-          <span class="c-link-lbl">Email</span>shivamshah1@hotmail.co.uk
-        </a>
-        <a href="tel:+447377804366" class="c-link">
-          <span class="c-link-lbl">Phone</span>+44 7377 804366
-        </a>
-        <a href="https://github.com/2404Shiv" target="_blank" class="c-link">
-          <span class="c-link-lbl">GitHub</span>github.com/2404Shiv
-        </a>
-        <a href="https://ssrn.com" target="_blank" class="c-link">
-          <span class="c-link-lbl">SSRN</span>Adversarial Market Intelligence Paper
-        </a>
-      </div>
-    </div>
-    <div class="reveal" style="transition-delay:.15s">
-      <div class="contact-form">
-        <div class="f-group"><label class="f-label">Name</label><input type="text" class="f-input" placeholder="Jane Smith"/></div>
-        <div class="f-group"><label class="f-label">Email</label><input type="email" class="f-input" placeholder="jane@firm.com"/></div>
-        <div class="f-group"><label class="f-label">Message</label><textarea class="f-input f-ta" placeholder="Tell me about the opportunity..."></textarea></div>
-        <button class="f-submit" id="submit-btn">Send Message →</button>
-      </div>
-    </div>
-  </div>
-</section>
-
+</div>
+ 
 <footer>
-  <span class="footer-copy">© 2026 Shivam Shah · Leicester, UK · shivamshah1@hotmail.co.uk</span>
-  <div class="footer-links">
+  <span>© 2026 Shivam Shah · Leicester, UK</span>
+  <div class="fl">
     <a href="https://github.com/2404Shiv" target="_blank">GitHub</a>
     <a href="https://ssrn.com" target="_blank">SSRN</a>
     <a href="mailto:shivamshah1@hotmail.co.uk">Email</a>
   </div>
 </footer>
-
+ 
 <script>
-/* TICKER */
-const tickers=[
-  {sym:'ES1',p:'5932.00',chg:'+12.5',pct:'+0.21%',up:true},
-  {sym:'NQ1',p:'21140.0',chg:'+88.0',pct:'+0.42%',up:true},
-  {sym:'VIX',p:'14.32',chg:'-0.44',pct:'-2.98%',up:false},
-  {sym:'GBP/USD',p:'1.2741',chg:'+0.0018',pct:'+0.14%',up:true},
-  {sym:'FTSE',p:'8312.4',chg:'-14.2',pct:'-0.17%',up:false},
-  {sym:'GLD',p:'234.10',chg:'+0.87',pct:'+0.37%',up:true},
-  {sym:'TLT',p:'91.23',chg:'-0.30',pct:'-0.33%',up:false},
-  {sym:'BTC',p:'87420',chg:'+1240',pct:'+1.44%',up:true},
-  {sym:'CL1',p:'78.54',chg:'-0.61',pct:'-0.77%',up:false},
-  {sym:'SPY',p:'593.40',chg:'+1.24',pct:'+0.21%',up:true},
-];
-function buildTicker(){
-  const all=[...tickers,...tickers];
-  const track=document.getElementById('ticker');
-  all.forEach(t=>{
-    const el=document.createElement('div');
-    el.className='ticker-item';
-    el.innerHTML=`<span class="sym">${t.sym}</span><span>${t.p}</span><span class="${t.up?'up':'dn'}">${t.chg} (${t.pct})</span>`;
-    track.appendChild(el);
-  });
-}
-buildTicker();
-
-/* HERO CHART - Monte Carlo paths */
-function genMCPaths(n,steps){
-  const paths=[];
-  for(let i=0;i<n;i++){
-    let v=100;const path=[];
-    for(let j=0;j<steps;j++){v+=(Math.random()-.47)*2.2+.15;path.push(+v.toFixed(2));}
-    paths.push(path);
-  }
-  return paths;
-}
-const mcPaths=genMCPaths(12,120);
-const labels=mcPaths[0].map((_,i)=>i);
-const ctx=document.getElementById('mc-chart').getContext('2d');
-const datasets=mcPaths.map((p,i)=>({
-  data:p,borderColor:`rgba(0,229,160,${.08+.07*(i%3)})`,
-  borderWidth:.8,pointRadius:0,tension:.4,fill:false,
-}));
-// Add mean path
-const mean=labels.map((_,j)=>+(mcPaths.reduce((a,p)=>a+p[j],0)/mcPaths.length).toFixed(2));
-datasets.push({data:mean,borderColor:'#00e5a0',borderWidth:1.8,pointRadius:0,tension:.4,fill:false});
-new Chart(ctx,{
-  type:'line',data:{labels,datasets},
-  options:{responsive:true,maintainAspectRatio:false,
-    plugins:{legend:{display:false},tooltip:{enabled:false}},
-    scales:{x:{display:false},y:{grid:{color:'rgba(26,37,53,.7)',drawBorder:false},ticks:{color:'#354f68',font:{family:"'IBM Plex Mono'",size:9}},border:{display:false}}}
-  }
+/* ── CURSOR ── */
+const curEl=document.getElementById('cur'),cr=document.getElementById('cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  curEl.style.transform=`translate(${mx}px,${my}px)`;
 });
-
-/* MATRIX RAIN */
-const canvas=document.getElementById('matrix-canvas');
-const mctx=canvas.getContext('2d');
-function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
-resize();window.addEventListener('resize',resize);
-const CHARS='01アイウエカキクケコ∑∫√αβγδεζ';
-const cols=Math.floor(window.innerWidth/14);
-const drops=Array(cols).fill(1);
-setInterval(()=>{
-  mctx.fillStyle='rgba(7,9,13,.05)';mctx.fillRect(0,0,canvas.width,canvas.height);
-  mctx.fillStyle='#00e5a0';mctx.font='12px IBM Plex Mono';
-  drops.forEach((y,i)=>{
-    mctx.fillText(CHARS[Math.floor(Math.random()*CHARS.length)],i*14,y*14);
-    if(y*14>canvas.height&&Math.random()>.975)drops[i]=0;else drops[i]++;
+(function rl(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
+  cr.style.transform=`translate(${rx-mx}px,${ry-my}px) translate(-50%,-50%)`;
+  requestAnimationFrame(rl);})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('h'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('h'));
+});
+function goTo(f){const h=document.getElementById('stage').offsetHeight-innerHeight;window.scrollTo({top:h*f,behavior:'smooth'});}
+ 
+/* ── THREE.JS ── */
+const canvas=document.getElementById('c3d');
+const W=innerWidth,H=innerHeight;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+renderer.setSize(W,H);
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5)); // cap at 1.5x — key perf fix
+renderer.shadowMap.enabled=false; // no shadows — big perf win
+ 
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog(0x000000,300,1400);
+const camera=new THREE.PerspectiveCamera(45,W/H,.1,2000);
+camera.position.set(0,600,900);
+camera.lookAt(0,0,0);
+ 
+/* LIGHTS — minimal set */
+scene.add(new THREE.AmbientLight(0x001a0d,.5));
+const dl=new THREE.DirectionalLight(0x00ff88,.5);dl.position.set(200,400,200);scene.add(dl);
+const dl2=new THREE.DirectionalLight(0x4488ff,.25);dl2.position.set(-200,200,100);scene.add(dl2);
+const cityPl=new THREE.PointLight(0x00e5a0,1.8,500);cityPl.position.set(0,60,0);scene.add(cityPl);
+ 
+/* ── GLOBE (simple, shared geometry) ── */
+const globeG=new THREE.Group();scene.add(globeG);
+const R=350;
+globeG.add(new THREE.Mesh(
+  new THREE.SphereGeometry(R,48,48),
+  new THREE.MeshPhongMaterial({color:0x040d16,shininess:40,specular:0x002211,transparent:true,opacity:.97})
+));
+globeG.add(new THREE.Mesh(
+  new THREE.SphereGeometry(R+.5,24,24),
+  new THREE.MeshBasicMaterial({color:0x00e5a0,wireframe:true,transparent:true,opacity:.04})
+));
+globeG.add(new THREE.Mesh(
+  new THREE.SphereGeometry(R*1.06,24,24),
+  new THREE.MeshBasicMaterial({color:0x00e5a0,transparent:true,opacity:.025,side:THREE.BackSide})
+));
+ 
+function ll(lat,lon,r){
+  const phi=(90-lat)*Math.PI/180,th=(lon+180)*Math.PI/180;
+  return new THREE.Vector3(-r*Math.sin(phi)*Math.cos(th),r*Math.cos(phi),r*Math.sin(phi)*Math.sin(th));
+}
+const cities=[{lat:51.5,lon:-0.1},{lat:40.7,lon:-74},{lat:35.7,lon:139.7},{lat:22.3,lon:114.2},{lat:1.3,lon:103.8},{lat:50.1,lon:8.7},{lat:47.4,lon:8.5},{lat:48.9,lon:2.3}];
+const dotG=new THREE.SphereGeometry(2.5,6,6);
+const dotM=new THREE.MeshBasicMaterial({color:0x00e5a0});
+const cPos=cities.map(c=>{const p=ll(c.lat,c.lon,R+2);const d=new THREE.Mesh(dotG,dotM.clone());d.position.copy(p);globeG.add(d);return p;});
+const lonDot=new THREE.Mesh(new THREE.SphereGeometry(4,6,6),new THREE.MeshBasicMaterial({color:0xffffff}));
+lonDot.position.copy(cPos[0]);globeG.add(lonDot);
+ 
+// Arcs — shared geometry, few arcs
+const arcMs=[];
+[[0,1],[0,5],[1,2],[2,3],[3,4],[0,6],[7,5]].forEach(([a,b],i)=>{
+  const p1=cPos[a].clone(),p2=cPos[b].clone();
+  const mid=p1.clone().add(p2).multiplyScalar(.5).normalize().multiplyScalar(R*1.3);
+  const pts=new THREE.QuadraticBezierCurve3(p1,mid,p2).getPoints(50);
+  const mat=new THREE.LineBasicMaterial({color:[0x00e5a0,0x4488ff,0xffffff][i%3],transparent:true,opacity:0});
+  globeG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),mat));
+  arcMs.push({mat,phase:i*.9,speed:.4+Math.random()*.3});
+});
+ 
+// Stars — one draw call
+const starGeo=new THREE.BufferGeometry();
+const sp=new Float32Array(600*3);
+for(let i=0;i<600;i++){const r=700+Math.random()*300,th=Math.random()*Math.PI*2,ph=Math.random()*Math.PI;sp[i*3]= r*Math.sin(ph)*Math.cos(th);sp[i*3+1]=r*Math.cos(ph);sp[i*3+2]=r*Math.sin(ph)*Math.sin(th);}
+starGeo.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
+scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xffffff,size:.8,transparent:true,opacity:.28})));
+ 
+/* ── CITY — instanced, single draw call per type ── */
+const cityG=new THREE.Group();cityG.visible=false;scene.add(cityG);
+ 
+// Ground
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(1600,1600),new THREE.MeshPhongMaterial({color:0x010c06}));
+ground.rotation.x=-Math.PI/2;ground.position.y=-1;cityG.add(ground);
+ 
+// Grid
+const grid=new THREE.GridHelper(1400,50,0x002a14,0x001408);
+cityG.add(grid);
+ 
+// ─ INSTANCED BUILDINGS ─
+// One InstancedMesh for regular buildings, one for landmarks
+function buildInstanced(configs,isLandmark){
+  const geo=new THREE.BoxGeometry(1,1,1);
+  const mat=new THREE.MeshPhongMaterial({
+    color:isLandmark?0x001a0d:0x020c06,
+    emissive:isLandmark?0x002a14:0x001008,
+    emissiveIntensity:isLandmark?.35:.12,
+    shininess:isLandmark?80:30,
+    specular:isLandmark?0x00ff88:0x002211,
   });
-},60);
-
-/* SCROLL REVEAL + COUNTERS + SKILL BARS */
-const obs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(!e.isIntersecting)return;
-    e.target.classList.add('visible');
-    e.target.querySelectorAll('.skill-fill').forEach(b=>{b.style.transform=`scaleX(${b.dataset.w})`;});
-    e.target.querySelectorAll('.count').forEach(el=>{
-      const target=parseFloat(el.dataset.target);
-      let start=0;const dur=1600;
-      const step=ts=>{if(!start)start=ts;const t=Math.min((ts-start)/dur,1);el.textContent=Math.round(target*t);if(t<1)requestAnimationFrame(step);};
-      requestAnimationFrame(step);
+  const mesh=new THREE.InstancedMesh(geo,mat,configs.length);
+  mesh.instanceMatrix.setUsage(THREE.StaticDrawUsage);
+  const dummy=new THREE.Object3D();
+  configs.forEach((c,i)=>{
+    dummy.position.set(c.x,c.h/2,c.z);
+    dummy.scale.set(c.w,c.h,c.d);
+    dummy.updateMatrix();
+    mesh.setMatrixAt(i,dummy.matrix);
+  });
+  mesh.instanceMatrix.needsUpdate=true;
+  cityG.add(mesh);
+ 
+  // Single wireframe overlay using EdgesGeometry on a representative box
+  if(isLandmark){
+    const edgeMat=new THREE.LineBasicMaterial({color:0x00ff88,transparent:true,opacity:.3});
+    configs.forEach(c=>{
+      const eg=new THREE.EdgesGeometry(new THREE.BoxGeometry(c.w,c.h,c.d));
+      const ls=new THREE.LineSegments(eg,edgeMat.clone());
+      ls.position.set(c.x,c.h/2,c.z);cityG.add(ls);
     });
+  }
+}
+ 
+// Seed-based layout
+function sr(seed){let s=seed;return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646;};}
+const rnd=sr(7);
+const landmarks=[
+  {x:0,z:0,w:24,d:24,h:260},{x:75,z:18,w:36,d:30,h:215},
+  {x:-55,z:-28,w:30,d:26,h:195},{x:135,z:-35,w:40,d:35,h:175},
+  {x:-115,z:38,w:28,d:22,h:185},{x:190,z:55,w:34,d:28,h:160},
+  {x:-185,z:-55,w:28,d:24,h:168},{x:55,z:-90,w:32,d:26,h:150},
+];
+const midrise=Array.from({length:60},()=>{
+  const a=rnd()*Math.PI*2,r=50+rnd()*340;
+  return{x:Math.cos(a)*r,z:Math.sin(a)*r,w:10+rnd()*22,d:10+rnd()*18,h:25+rnd()*100};
+});
+const lowrise=Array.from({length:80},()=>{
+  const a=rnd()*Math.PI*2,r=80+rnd()*380;
+  return{x:Math.cos(a)*r,z:Math.sin(a)*r,w:8+rnd()*14,d:8+rnd()*12,h:8+rnd()*32};
+});
+buildInstanced(landmarks,true);
+buildInstanced([...midrise,...lowrise],false);
+ 
+// Beacon lights on landmarks (just 4, not all 8)
+landmarks.slice(0,4).forEach(b=>{
+  const pl=new THREE.PointLight(0x00ff88,.6,100);
+  pl.position.set(b.x,b.h+4,b.z);cityG.add(pl);
+});
+ 
+// Thames
+const river=new THREE.Mesh(new THREE.PlaneGeometry(1600,80),new THREE.MeshBasicMaterial({color:0x001520,transparent:true,opacity:.65}));
+river.rotation.x=-Math.PI/2;river.position.set(0,.2,360);cityG.add(river);
+ 
+/* ── SCROLL PHASES ──
+  0–10%  hero
+  10–22% approach + globe zoom
+  22–32% transition globe→city
+  32–100% city + exp cards
+  32–44% exp1, 44–55% exp2, 55–66% exp3, 66–77% exp4, 77–100% exp5
+*/
+const PH=[0,.10,.22,.32,.44,.55,.66,.77,1.0];
+ 
+// Camera keyframes
+const CAM=[
+  {p:new THREE.Vector3(0,600,900),  l:new THREE.Vector3(0,0,0)},
+  {p:new THREE.Vector3(0,420,650),  l:new THREE.Vector3(0,0,0)},
+  {p:new THREE.Vector3(-20,220,380),l:new THREE.Vector3(-10,20,0)},
+  {p:new THREE.Vector3(0,260,440),  l:new THREE.Vector3(0,50,0)},
+  {p:new THREE.Vector3(-60,240,420),l:new THREE.Vector3(0,50,0)},
+  {p:new THREE.Vector3(60,230,400), l:new THREE.Vector3(0,50,0)},
+  {p:new THREE.Vector3(-30,220,390),l:new THREE.Vector3(0,50,0)},
+  {p:new THREE.Vector3(40,215,385), l:new THREE.Vector3(0,50,0)},
+  {p:new THREE.Vector3(0,210,380),  l:new THREE.Vector3(0,50,0)},
+];
+ 
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function eio(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
+function pp(raw,s,e){return clamp((raw-s)/(e-s),0,1);}
+function lv(a,b,t){return new THREE.Vector3().lerpVectors(a,b,t);}
+ 
+const hHero=document.getElementById('h-hero');
+const hApp=document.getElementById('h-approach');
+const altL=document.getElementById('alt-lbl');
+const expEls=[document.getElementById('e1'),document.getElementById('e2'),document.getElementById('e3'),document.getElementById('e4'),document.getElementById('e5')];
+const expPhases=[[PH[3],PH[4]],[PH[4],PH[5]],[PH[5],PH[6]],[PH[6],PH[7]],[PH[7],PH[8]]];
+ 
+let mTx=0,mTy=0,mVx=0,mVy=0,mRx=0,mRy=0;
+document.addEventListener('mousemove',e=>{mTx=(e.clientY/H-.5)*.45;mTy=(e.clientX/W-.5)*.45;});
+ 
+function onScroll(){
+  const maxS=document.getElementById('stage').offsetHeight-innerHeight;
+  const raw=clamp(scrollY/maxS,0,1);
+  document.getElementById('bar').style.width=(raw*100)+'%';
+ 
+  // Hero fade
+  hHero.style.opacity=Math.max(0,1-eio(pp(raw,0,PH[1])));
+  document.getElementById('scue').style.opacity=Math.max(0,(1-eio(pp(raw,0,PH[1])))*.45);
+ 
+  // Approach label
+  const appIn=eio(pp(raw,PH[1],PH[1]+.05));
+  const appOut=eio(pp(raw,PH[2]+.04,PH[3]));
+  hApp.style.opacity=Math.max(0,appIn-appOut);
+  altL.textContent='Altitude: '+Math.round(8400*(1-eio(pp(raw,PH[1],PH[3])))).toLocaleString()+'m';
+ 
+  // Markets strip
+  document.getElementById('mkts').classList.toggle('show',raw>PH[1]);
+ 
+  // Globe ↔ city crossfade
+  const ct=eio(pp(raw,PH[2],PH[3]+.05));
+  globeG.visible=ct<.99;
+  cityG.visible=ct>.01;
+  // Fade globe material opacity
+  if(ct<.99){
+    globeG.children.forEach(c=>{
+      if(c.material&&c.material.transparent&&c.material.opacity>0)
+        c.material.opacity=Math.max(0,(c.isMesh?0.97:.08)*(1-ct));
+    });
+  }
+ 
+  // Exp cards — one at a time
+  expPhases.forEach(([s,e],i)=>{
+    const vin=eio(pp(raw,s,s+.04));
+    const vout=eio(pp(raw,e-.04,e));
+    const v=Math.max(0,vin-vout);
+    expEls[i].style.opacity=v;
+    expEls[i].classList.toggle('show',v>.01);
+    // translate in from side
+    const side=i%2===0?-1:1;
+    const tx=side*(1-v)*22;
+    expEls[i].style.transform=`translateY(-50%) translateX(${tx}px)`;
   });
-},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-
-/* CONTACT FORM */
-document.getElementById('submit-btn').addEventListener('click',()=>{
-  const btn=document.getElementById('submit-btn');
-  btn.textContent='Message Sent ✓';btn.style.background='#00b87a';
-  setTimeout(()=>{btn.textContent='Send Message →';btn.style.background='';},3000);
+ 
+  // Camera
+  let ki=0;
+  for(let i=0;i<PH.length-1;i++){if(raw>=PH[i]&&raw<PH[i+1]){ki=i;break;}}
+  if(raw>=PH[PH.length-1])ki=PH.length-2;
+  ki=Math.min(ki,CAM.length-2);
+  const kt=eio(pp(raw,PH[ki],PH[ki+1]));
+  camera.position.copy(lv(CAM[ki].p,CAM[ki+1].p,kt));
+  camera.lookAt(lv(CAM[ki].l,CAM[ki+1].l,kt));
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+onScroll();
+ 
+/* ── RENDER LOOP ── */
+let tt=0;
+function render(){
+  requestAnimationFrame(render);tt+=.005;
+  const raw=clamp(scrollY/(document.getElementById('stage').offsetHeight-innerHeight),0,1);
+ 
+  if(raw<.28){
+    mVx+=(mTx-mRx)*.04;mVy+=(mTy-mRy)*.04;
+    mVx*=.88;mVy*=.88;mRx+=mVx;mRy+=mVy;
+    globeG.rotation.x=mRx*.35;
+    globeG.rotation.y+=.0012;
+  }
+  arcMs.forEach(a=>{a.mat.opacity=Math.max(0,Math.sin(tt*a.speed+a.phase)*.18);});
+  lonDot.scale.setScalar(1+.2*Math.sin(tt*2.8));
+  cityPl.intensity=1.6+Math.sin(tt*1.1)*.5;
+  renderer.render(scene,camera);
+}
+render();
+ 
+window.addEventListener('resize',()=>{
+  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+});
+ 
+/* ── MARKET JITTER ── */
+const mkd=[{id:'m-lon',v:.4},{id:'m-sp',v:.2},{id:'m-nk',v:1.1},{id:'m-hk',v:-.3},{id:'m-dx',v:.8}];
+setInterval(()=>{
+  mkd.forEach(m=>{const d=+(m.v+(Math.random()-.5)*.08).toFixed(2);const el=document.getElementById(m.id);if(!el)return;el.textContent=(d>=0?'+':'')+d+'%';el.className=d>=0?'up':'dn';});
+  const v=document.getElementById('m-vx');if(v)v.textContent=(14.2+(Math.random()-.5)*.3).toFixed(1);
+},2800);
+ 
+/* ── REVEAL ── */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('vis');e.target.querySelectorAll('.sk-fill').forEach(b=>{b.style.transform=`scaleX(${b.dataset.w})`;});});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+ 
+document.getElementById('f-btn').addEventListener('click',()=>{
+  const b=document.getElementById('f-btn');b.textContent='Sent ✓';b.style.background='#00e5a0';
+  setTimeout(()=>{b.textContent='Send message';b.style.background='';},3000);
 });
 </script>
 </body>
 </html>
+ 
